@@ -1,0 +1,356 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Seleksi Member Marga ESC</title>
+  <style>
+    :root{
+      --bg:#0f1724; --card:#0b1220; --accent:#6ee7b7; --muted:#94a3b8;
+      --glass: rgba(255,255,255,0.03);
+      font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0; min-height:100vh; background:
+      linear-gradient(180deg, rgba(14,17,23,1) 0%, rgba(6,8,12,1) 100%);
+      color:#e6eef8; padding:24px;
+      -webkit-font-smoothing:antialiased;
+    }
+    .container{max-width:980px; margin:0 auto; display:grid; gap:20px; grid-template-columns:1fr;}
+    header{display:flex; align-items:center; justify-content:space-between; gap:12px;}
+    header h1{margin:0; font-size:1.25rem; letter-spacing:0.5px;}
+    header p{margin:0; color:var(--muted); font-size:0.9rem;}
+
+    .card{background:linear-gradient(180deg,var(--card), rgba(7,10,14,0.8)); padding:18px; border-radius:12px; box-shadow:0 6px 20px rgba(2,6,23,0.6);}
+    form{display:grid; gap:12px;}
+    .row{display:flex; gap:12px;}
+    .col{flex:1;}
+    label{display:block; font-size:0.85rem; margin-bottom:6px; color:var(--muted);}
+    input[type="text"], input[type="number"], input[type="email"], textarea, select{
+      width:100%; padding:10px 12px; border-radius:8px; border:1px solid rgba(255,255,255,0.06);
+      background:var(--glass); color:inherit; font-size:0.95rem; outline:none;
+    }
+    textarea{min-height:100px; resize:vertical;}
+    .actions{display:flex; gap:8px; align-items:center; flex-wrap:wrap;}
+    button{
+      background:linear-gradient(90deg,var(--accent), #3ee1b2); color:#06221b; padding:10px 14px; border-radius:10px; border:none; cursor:pointer; font-weight:600;
+      box-shadow:0 6px 12px rgba(50,120,90,0.08);
+    }
+    button.ghost{background:transparent; color:var(--muted); border:1px solid rgba(255,255,255,0.04); font-weight:500;}
+    .note{font-size:0.85rem; color:var(--muted);}
+
+    table{width:100%; border-collapse:collapse; margin-top:10px; font-size:0.92rem;}
+    th, td{padding:8px 10px; text-align:left; border-bottom:1px dashed rgba(255,255,255,0.03);}
+    th{color:var(--muted); font-weight:600; font-size:0.85rem;}
+    td small{display:block; color:var(--muted); font-size:0.82rem;}
+
+    .pill{display:inline-block; padding:6px 8px; border-radius:999px; font-size:0.78rem; background:rgba(255,255,255,0.03); color:var(--muted);}
+    .center{display:flex; gap:8px; align-items:center; justify-content:center;}
+    .error{color:#ffb4b4; font-size:0.85rem;}
+
+    @media (min-width:900px){
+      .container{grid-template-columns: 1fr 440px;}
+      header{grid-column:1/3;}
+    }
+  </style>
+</head>
+<body>
+  <div class="container" role="main">
+    <header>
+      <div>
+        <h1>Seleksi Member — Marga <span style="color:var(--accent)">ESC</span></h1>
+        <p>Form pendaftaran untuk calon member marga ESC. Isilah data dengan jujur dan jelas.</p>
+      </div>
+      <div class="note">Local-only demo — data disimpan di browser (localStorage).</div>
+    </header>
+
+    <!-- Form -->
+    <section class="card" aria-labelledby="formTitle">
+      <h2 id="formTitle" style="margin:0 0 8px 0">Form Pendaftaran</h2>
+      <form id="joinForm" novalidate>
+        <div class="row">
+          <div class="col">
+            <label for="fullName">Nama lengkap</label>
+            <input id="fullName" name="fullName" type="text" placeholder="Misal: Budi Santoso" required />
+            <div class="error" id="errName" aria-live="polite"></div>
+          </div>
+          <div style="width:130px">
+            <label for="age">Umur</label>
+            <input id="age" name="age" type="number" min="8" max="120" placeholder="18" required />
+            <div class="error" id="errAge" aria-live="polite"></div>
+          </div>
+        </div>
+
+        <div class="row">
+          <div class="col">
+            <label for="nickname">Nama panggilan (opsional)</label>
+            <input id="nickname" name="nickname" type="text" placeholder="Panggilan" />
+          </div>
+          <div style="width:220px">
+            <label for="contact">Kontak (WA / Email)</label>
+            <input id="contact" name="contact" type="text" placeholder="0812xxxx / email@example.com" />
+          </div>
+        </div>
+
+        <div>
+          <label for="reason">Kenapa mau join ESC?</label>
+          <textarea id="reason" name="reason" placeholder="Ceritakan motivasimu, minimal 20 karakter" required></textarea>
+          <div class="error" id="errReason" aria-live="polite"></div>
+        </div>
+
+        <div>
+          <label for="skills">Keterampilan / pengalaman yang relevan (opsional)</label>
+          <textarea id="skills" name="skills" placeholder="Misal: organisasi, coding, desain, dsb."></textarea>
+        </div>
+
+        <div>
+          <label>
+            <input id="agree" name="agree" type="checkbox" required />
+            Saya menyatakan informasi di atas adalah benar.
+          </label>
+          <div class="error" id="errAgree" aria-live="polite"></div>
+        </div>
+
+        <div class="actions">
+          <button type="submit" id="submitBtn">Kirim aplikasi</button>
+          <button type="button" class="ghost" id="resetFormBtn">Reset form</button>
+          <span class="note">Atau lihat daftar pendaftar di sebelah kanan.</span>
+        </div>
+      </form>
+    </section>
+
+    <!-- Sidebar: daftar -->
+    <aside class="card" aria-labelledby="listTitle">
+      <h2 id="listTitle" style="margin:0 0 8px 0">Daftar Pendaftar</h2>
+      <div class="center" style="justify-content:space-between; margin-bottom:8px;">
+        <div class="pill" id="countPill">0 pendaftar</div>
+        <div style="display:flex; gap:8px;">
+          <button id="exportCsv" class="ghost">Export CSV</button>
+          <button id="clearAll" class="ghost">Hapus semua</button>
+        </div>
+      </div>
+
+      <div id="listContainer" style="overflow:auto; max-height:56vh;">
+        <table id="membersTable" aria-live="polite">
+          <thead>
+            <tr><th>Nama</th><th>Umur</th><th>Alasan</th><th>Kontak</th><th></th></tr>
+          </thead>
+          <tbody>
+            <!-- rows inserted here -->
+          </tbody>
+        </table>
+      </div>
+      <div class="note" style="margin-top:10px">Data disimpan hanya di perangkat ini. Untuk menyimpan permanen, ekspor CSV lalu simpan ke tempat aman.</div>
+    </aside>
+  </div>
+
+  <script>
+    // Storage key
+    const STORAGE_KEY = 'esc_members_v1';
+    const form = document.getElementById('joinForm');
+    const submitBtn = document.getElementById('submitBtn');
+    const resetFormBtn = document.getElementById('resetFormBtn');
+    const exportBtn = document.getElementById('exportCsv');
+    const clearAllBtn = document.getElementById('clearAll');
+    const membersTableBody = document.querySelector('#membersTable tbody');
+    const countPill = document.getElementById('countPill');
+
+    // Error elements
+    const errName = document.getElementById('errName');
+    const errAge = document.getElementById('errAge');
+    const errReason = document.getElementById('errReason');
+    const errAgree = document.getElementById('errAgree');
+
+    let editingIndex = null; // null = new, otherwise index in array
+
+    // Utilities
+    function loadMembers(){
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        return raw ? JSON.parse(raw) : [];
+      } catch(e){
+        console.error('Gagal parse storage', e);
+        return [];
+      }
+    }
+
+    function saveMembers(arr){
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(arr));
+      renderMembers();
+    }
+
+    function clearErrors(){
+      errName.textContent = '';
+      errAge.textContent = '';
+      errReason.textContent = '';
+      errAgree.textContent = '';
+    }
+
+    function validateForm(data){
+      clearErrors();
+      let ok = true;
+      if(!data.fullName || data.fullName.trim().length < 2){
+        errName.textContent = 'Nama minimal 2 karakter.';
+        ok = false;
+      }
+      const age = Number(data.age);
+      if(!Number.isFinite(age) || age < 8 || age > 120){
+        errAge.textContent = 'Isi umur valid (8–120).';
+        ok = false;
+      }
+      if(!data.reason || data.reason.trim().length < 20){
+        errReason.textContent = 'Alasan minimal 20 karakter, jelaskan motivasimu.';
+        ok = false;
+      }
+      if(!data.agree){
+        errAgree.textContent = 'Kamu harus setuju bahwa data yang dikirim benar.';
+        ok = false;
+      }
+      return ok;
+    }
+
+    function renderMembers(){
+      const arr = loadMembers();
+      membersTableBody.innerHTML = '';
+      arr.forEach((m, idx) => {
+        const tr = document.createElement('tr');
+        const shortReason = m.reason.length > 80 ? m.reason.slice(0,80) + '…' : m.reason;
+        tr.innerHTML = `
+          <td><strong>${escapeHtml(m.fullName)}</strong><br/><small>${escapeHtml(m.nickname || '')}</small></td>
+          <td>${escapeHtml(String(m.age))}</td>
+          <td><small>${escapeHtml(shortReason)}</small></td>
+          <td><small>${escapeHtml(m.contact || '-')}</small></td>
+          <td style="white-space:nowrap">
+            <button data-idx="${idx}" class="ghost" aria-label="detail">Detail</button>
+            <button data-idx="${idx}" class="ghost" aria-label="edit">Edit</button>
+            <button data-idx="${idx}" class="ghost" aria-label="delete">Hapus</button>
+          </td>
+        `;
+        membersTableBody.appendChild(tr);
+      });
+      countPill.textContent = arr.length + (arr.length === 1 ? ' pendaftar' : ' pendaftar');
+    }
+
+    // Escape to avoid simple XSS when rendering local content
+    function escapeHtml(s){
+      return String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+    }
+
+    // Form submit
+    form.addEventListener('submit', (ev) => {
+      ev.preventDefault();
+      const formData = new FormData(form);
+      const data = {
+        fullName: formData.get('fullName')?.trim(),
+        nickname: formData.get('nickname')?.trim(),
+        age: formData.get('age')?.trim(),
+        contact: formData.get('contact')?.trim(),
+        reason: formData.get('reason')?.trim(),
+        skills: formData.get('skills')?.trim(),
+        agree: formData.get('agree') === 'on' || formData.get('agree') === 'true'
+      };
+
+      if(!validateForm(data)) return;
+
+      const arr = loadMembers();
+      const now = new Date().toISOString();
+      const record = { ...data, createdAt: now, clan: 'ESC' };
+
+      if(editingIndex === null){
+        arr.push(record);
+      } else {
+        arr[editingIndex] = { ...arr[editingIndex], ...record };
+        editingIndex = null;
+        submitBtn.textContent = 'Kirim aplikasi';
+      }
+
+      saveMembers(arr);
+      form.reset();
+      // Accessibility: move focus to success notice (countPill)
+      countPill.focus && countPill.focus();
+    });
+
+    // Reset form button
+    resetFormBtn.addEventListener('click', () => {
+      form.reset();
+      clearErrors();
+      editingIndex = null;
+      submitBtn.textContent = 'Kirim aplikasi';
+    });
+
+    // Delegation for table buttons
+    membersTableBody.addEventListener('click', (ev) => {
+      const btn = ev.target.closest('button');
+      if(!btn) return;
+      const idx = Number(btn.getAttribute('data-idx'));
+      const arr = loadMembers();
+      if(btn.ariaLabel === 'delete'){
+        if(!confirm('Hapus pendaftar ini?')) return;
+        arr.splice(idx,1);
+        saveMembers(arr);
+        return;
+      }
+      if(btn.ariaLabel === 'edit'){
+        const m = arr[idx];
+        document.getElementById('fullName').value = m.fullName || '';
+        document.getElementById('nickname').value = m.nickname || '';
+        document.getElementById('age').value = m.age || '';
+        document.getElementById('contact').value = m.contact || '';
+        document.getElementById('reason').value = m.reason || '';
+        document.getElementById('skills').value = m.skills || '';
+        document.getElementById('agree').checked = !!m.agree;
+        editingIndex = idx;
+        submitBtn.textContent = 'Simpan perubahan';
+        window.scrollTo({ top:0, behavior:'smooth' });
+        return;
+      }
+      if(btn.ariaLabel === 'detail'){
+        const m = arr[idx];
+        const details =
+`Nama: ${m.fullName}
+Panggilan: ${m.nickname || '-'}
+Umur: ${m.age}
+Kontak: ${m.contact || '-'}
+Kenapa join: ${m.reason}
+Keterampilan: ${m.skills || '-'}
+Dikirim: ${new Date(m.createdAt).toLocaleString()}`;
+        alert(details);
+      }
+    });
+
+    // Export CSV
+    exportBtn.addEventListener('click', () => {
+      const arr = loadMembers();
+      if(!arr.length){ alert('Belum ada data untuk diekspor.'); return; }
+      const header = ['Nama lengkap','Panggilan','Umur','Kontak','Alasan','Keterampilan','Dikirim','Marga'];
+      const rows = arr.map(r => [
+        r.fullName, r.nickname, String(r.age), r.contact || '', r.reason.replace(/\r?\n/g,' '), r.skills || '', r.createdAt, r.clan || 'ESC'
+      ]);
+      const csv = [header, ...rows].map(r => r.map(cell => `"${String(cell).replace(/"/g,'""')}"`).join(',')).join('\r\n');
+      const blob = new Blob([csv], {type:'text/csv;charset=utf-8;'});
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'esc_members.csv';
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      URL.revokeObjectURL(url);
+    });
+
+    // Clear all
+    clearAllBtn.addEventListener('click', () => {
+      if(!confirm('Hapus semua data pendaftar dari browser ini? Tindakan ini tidak bisa dibatalkan.')) return;
+      localStorage.removeItem(STORAGE_KEY);
+      renderMembers();
+    });
+
+    // On load
+    renderMembers();
+
+    // Small accessibility: enable keyboard focus on count pill
+    countPill.tabIndex = 0;
+  </script>
+</body>
+</html>
